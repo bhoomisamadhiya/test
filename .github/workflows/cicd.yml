@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branch: master
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        runs-on: actions/checkout@v3
+
+      - name: Setup Code
+        runs-on: actions/setup-node@v3
+        with:
+           node-version : 11.6.2
+
+      - name: Install dependencies
+        runs-on: npm install
+
+      - name: Build
+        runs-on: npm run build
+
+      - name: Test
+        runs-on: npm test
